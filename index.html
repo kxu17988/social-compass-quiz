@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="15 道情境选择题，测出你的社交风格与社会化适应指数，并给出贴心建议。">
+<title>社交罗盘 · 社会化适应力测验</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ground:      #EEF1F0;
+    --surface:     #FFFFFF;
+    --surface-2:   #F7F8F6;
+    --ink:         #1B2430;
+    --ink-soft:    #5A6472;
+    --ink-mute:    #8B94A0;
+    --accent:      #C98A3E;
+    --accent-ink:  #6B4A1E;
+    --accent-2:    #0E8E7A;
+    --border:      rgba(27,36,48,0.11);
+    --border-soft: rgba(27,36,48,0.07);
+    --shadow:      0 24px 60px -32px rgba(20,26,34,0.35);
+
+    --series-e: #E0553D;
+    --series-m: #0E8E7A;
+    --series-c: #D69A2D;
+    --series-a: #3F6FB0;
+
+    --font-display: "Songti SC", "Noto Serif SC", "STSong", ui-serif, Georgia, serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --ground:      #10151B;
+      --surface:     #171D24;
+      --surface-2:   #1D242C;
+      --ink:         #E8ECEE;
+      --ink-soft:    #A8B2BC;
+      --ink-mute:    #6F7986;
+      --accent:      #D9A75C;
+      --accent-ink:  #F0D3A0;
+      --accent-2:    #2FAE97;
+      --border:      rgba(232,236,238,0.14);
+      --border-soft: rgba(232,236,238,0.08);
+      --shadow:      0 24px 60px -28px rgba(0,0,0,0.6);
+
+      --series-e: #D9503D;
+      --series-m: #1E9683;
+      --series-c: #B5822E;
+      --series-a: #5C86C4;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground:      #10151B;
+    --surface:     #171D24;
+    --surface-2:   #1D242C;
+    --ink:         #E8ECEE;
+    --ink-soft:    #A8B2BC;
+    --ink-mute:    #6F7986;
+    --accent:      #D9A75C;
+    --accent-ink:  #F0D3A0;
+    --accent-2:    #2FAE97;
+    --border:      rgba(232,236,238,0.14);
+    --border-soft: rgba(232,236,238,0.08);
+    --shadow:      0 24px 60px -28px rgba(0,0,0,0.6);
+
+    --series-e: #D9503D;
+    --series-m: #1E9683;
+    --series-c: #B5822E;
+    --series-a: #5C86C4;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --ground:      #EEF1F0;
+    --surface:     #FFFFFF;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: clamp(28px, 6vw, 64px) 20px 80px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: clamp(28px, 5vw, 44px);
+  }
+  .brand svg { flex: none; opacity: .9; }
+  .brand-text .eyebrow {
+    font-size: 12px;
+    letter-spacing: .14em;
+    color: var(--ink-mute);
+    font-weight: 600;
+  }
+  .brand-text h1 {
+    font-family: var(--font-display);
+    font-size: clamp(21px, 3.4vw, 25px);
+    font-weight: 600;
+    margin: 2px 0 0;
+    text-wrap: balance;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: clamp(28px, 5vw, 44px);
+  }
+
+  /* ---------- Intro ---------- */
+  .intro h2 {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 5vw, 34px);
+    font-weight: 600;
+    line-height: 1.35;
+    text-wrap: balance;
+    margin: 0 0 14px;
+  }
+  .intro p {
+    color: var(--ink-soft);
+    font-size: 15.5px;
+    margin: 0 0 10px;
+    max-width: 54ch;
+  }
+  .intro .meta-row {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin: 22px 0 30px;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .meta-item .num {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-ink);
+  }
+  .meta-item .lbl {
+    font-size: 12.5px;
+    color: var(--ink-mute);
+    letter-spacing: .03em;
+  }
+
+  button.primary {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    background: var(--accent);
+    color: #241705;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 15.5px;
+    padding: 14px 26px;
+    border-radius: 12px;
+    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+  button.primary:hover { transform: translateY(-1px); }
+  button.primary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+  button.primary:active { transform: translateY(0); }
+
+  .ghost-btn {
+    appearance: none;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--ink-soft);
+    font-family: var(--font-body);
+    font-size: 14px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .ghost-btn:hover { border-color: var(--ink-mute); color: var(--ink); }
+  .ghost-btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+  /* ---------- Quiz ---------- */
+  .progress-wrap { margin-bottom: 26px; }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .progress-count {
+    font-size: 13px;
+    color: var(--ink-mute);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .02em;
+  }
+  .progress-count b { color: var(--ink); font-weight: 700; }
+  .progress-dim {
+    font-size: 12px;
+    color: var(--ink-mute);
+    letter-spacing: .08em;
+  }
+  .progress-track {
+    position: relative;
+    height: 3px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: visible;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: width .4s cubic-bezier(.4,0,.2,1);
+  }
+  .progress-needle {
+    position: absolute;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+    transform: translate(-50%, -50%);
+    transition: left .4s cubic-bezier(.4,0,.2,1);
+  }
+
+  .q-text {
+    font-family: var(--font-display);
+    font-size: clamp(19px, 3.2vw, 22px);
+    font-weight: 500;
+    line-height: 1.55;
+    text-wrap: balance;
+    margin: 6px 0 26px;
+    min-height: 1.6em;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    background: var(--surface-2);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--ink);
+    transition: border-color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .option:hover { border-color: var(--accent); }
+  .option:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  .option.selected {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface-2));
+  }
+  .option .badge {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--ink-mute);
+    transition: all .15s ease;
+  }
+  .option.selected .badge {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #241705;
+  }
+  .option span.opt-text { flex: 1; }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 26px;
+  }
+  .back-link {
+    background: none;
+    border: none;
+    color: var(--ink-mute);
+    font-size: 13.5px;
+    cursor: pointer;
+    padding: 6px 2px;
+    visibility: hidden;
+  }
+  .back-link.visible { visibility: visible; }
+  .back-link:hover { color: var(--ink); }
+
+  .q-panel { transition: opacity .22s ease, transform .22s ease; }
+  .q-panel.leaving { opacity: 0; transform: translateX(-10px); }
+  .q-panel.entering { opacity: 0; transform: translateX(10px); }
+  @media (prefers-reduced-motion: reduce) {
+    .q-panel, .progress-fill, .progress-needle, button.primary { transition: none !important; }
+  }
+
+  /* ---------- Result ---------- */
+  .result-hero {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 26px;
+  }
+  .dial-wrap { position: relative; flex: none; width: 132px; height: 132px; }
+  .dial-wrap svg { width: 100%; height: 100%; }
+  .dial-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .dial-center .pct {
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .dial-center .pct-lbl { font-size: 10.5px; color: var(--ink-mute); letter-spacing: .06em; }
+
+  .result-hero-text .band {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--accent-ink);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .result-hero-text h2 {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 3.5vw, 24px);
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+  .result-hero-text p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  .dims { display: flex; flex-direction: column; gap: 16px; margin-bottom: 30px; }
+  .dim-row .dim-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    margin-bottom: 6px;
+  }
+  .dim-row .dim-name { color: var(--ink); font-weight: 600; }
+  .dim-row .dim-val { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .dim-bar-track {
+    height: 9px;
+    background: var(--border-soft);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .dim-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width .6s cubic-bezier(.4,0,.2,1);
+  }
+
+  .narrative h3 {
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    font-weight: 600;
+    margin: 26px 0 10px;
+  }
+  .narrative h3:first-of-type { margin-top: 0; }
+  .narrative p {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin: 0 0 4px;
+  }
+
+  .advice-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .advice-item { display: flex; gap: 12px; align-items: flex-start; }
+  .advice-dot {
+    flex: none;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-top: 6px;
+  }
+  .advice-item .advice-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .advice-item p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+  .result-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+  }
+
+  .disclaimer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-top: 22px;
+    line-height: 1.7;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+      <circle cx="17" cy="17" r="15.5" stroke="var(--accent)" stroke-width="1.4"/>
+      <path d="M17 3.5V7M17 27V30.5M3.5 17H7M27 17H30.5" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M17 10L20 17L17 24L14 17L17 10Z" fill="var(--accent-2)" opacity="0.85"/>
+    </svg>
+    <div class="brand-text">
+      <div class="eyebrow">SOCIAL COMPASS</div>
+      <h1>社交罗盘 · 社会化适应力测验</h1>
+    </div>
+  </div>
+
+  <div class="card">
+    <!-- INTRO -->
+    <section id="screen-intro" class="intro">
+      <h2>用 15 个生活场景，<br>看清你的社交节奏。</h2>
+      <p>这不是一场"对错测验"。它更像一面镜子——通过外向主动、情绪调节、沟通共情、适应开放四个维度，帮你看清自己在人际关系里真实的样子，以及可以更从容一点的方向。</p>
+      <p>每题选出最贴近你真实反应的选项即可，不用想太久，第一反应往往最准确。</p>
+      <div class="meta-row">
+        <div class="meta-item"><div class="num">15</div><div class="lbl">道情境题</div></div>
+        <div class="meta-item"><div class="num">4</div><div class="lbl">个测评维度</div></div>
+        <div class="meta-item"><div class="num">~3</div><div class="lbl">分钟完成</div></div>
+      </div>
+      <button class="primary" id="btn-start">开始测试</button>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="screen-quiz" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span class="progress-count">第 <b id="q-index">1</b> / 15 题</span>
+          <span class="progress-dim" id="q-dim-label"></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+          <div class="progress-needle" id="progress-needle"></div>
+        </div>
+      </div>
+
+      <div class="q-panel" id="q-panel">
+        <div class="q-text" id="q-text"></div>
+        <div class="options" id="q-options"></div>
+      </div>
+
+      <div class="quiz-nav">
+        <button class="back-link" id="btn-back">‹ 上一题</button>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screen-result" class="hidden">
+      <div class="result-hero">
+        <div class="dial-wrap">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="var(--border)" stroke-width="9"/>
+            <circle id="dial-arc" cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="9"
+                    stroke-linecap="round" transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="dial-center">
+            <div class="pct" id="dial-pct">0%</div>
+            <div class="pct-lbl">适应指数</div>
+          </div>
+        </div>
+        <div class="result-hero-text">
+          <span class="band" id="result-band">—</span>
+          <h2 id="result-headline">—</h2>
+          <p id="result-sub">—</p>
+        </div>
+      </div>
+
+      <div class="dims" id="result-dims"></div>
+
+      <div class="narrative">
+        <h3>你的性格画像</h3>
+        <p id="narrative-portrait"></p>
+        <h3>社会化适应分析</h3>
+        <p id="narrative-adapt"></p>
+        <h3>给你的贴心建议</h3>
+        <ul class="advice-list" id="advice-list"></ul>
+      </div>
+
+      <div class="result-actions">
+        <button class="ghost-btn" id="btn-retake">重新测一次</button>
+      </div>
+
+      <p class="disclaimer">本测试基于自我报告式情境题，结果仅用于自我认识与成长参考，不构成心理学诊断或专业建议。</p>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var DIMENSIONS = {
+    E: { name: "外向与社交主动", short: "外向主动", max: 16, color: "var(--series-e)" },
+    M: { name: "情绪调节与压力应对", short: "情绪调节", max: 16, color: "var(--series-m)" },
+    C: { name: "人际沟通与共情", short: "沟通共情", max: 16, color: "var(--series-c)" },
+    A: { name: "适应力与开放性", short: "适应开放", max: 12, color: "var(--series-a)" }
+  };
+  var DIM_ORDER = ["E", "M", "C", "A"];
+
+  var QUESTIONS = [
+    { dim: "E", text: "在一个几乎全是陌生人的聚会上，你通常会：", options: [
+      "找个角落，等熟悉的人来找我",
+      "和主动跟我说话的人聊几句",
+      "找一两个看起来友善的人主动搭话",
+      "很快就能在人群里聊开，认识好几个新朋友"
+    ]},
+    { dim: "E", text: "需要在小组会议上表达观点时，你：", options: [
+      "尽量避免发言，除非被点名",
+      "想好措辞后小声说出来",
+      "比较自然地举手分享想法",
+      "常常是第一个开口、带动讨论的人"
+    ]},
+    { dim: "E", text: "周末如果没有任何安排，你更倾向于：", options: [
+      "一个人在家安静待着，感觉很充电",
+      "和一两个熟悉的朋友简单聚聚",
+      "约上朋友出门走走、找点新鲜事做",
+      "主动张罗一场聚会，把大家都叫出来"
+    ]},
+    { dim: "E", text: "换了新环境（新学校 / 新公司），第一周你会：", options: [
+      "先观察，等别人主动介绍自己",
+      "和邻座或工位相近的人简单打招呼",
+      "主动加同事或同学的联系方式，约着吃饭",
+      "已经跟好几个人熟络起来，甚至开始组饭局"
+    ]},
+    { dim: "M", text: "临时接到一个紧急且棘手的任务，你的第一反应是：", options: [
+      "明显慌乱，脑子一片空白",
+      "有点焦虑，但会先深呼吸稳住",
+      "迅速切换到解决问题模式，列步骤",
+      "基本不受情绪影响，直接着手处理"
+    ]},
+    { dim: "M", text: "被人当众指出错误或提出批评时，你通常：", options: [
+      "情绪会低落好几天，反复回想",
+      "当下不太舒服，但过一阵子能调整过来",
+      "能就事论事分析对错，情绪影响不大",
+      "很快消化，甚至能主动感谢对方的直言"
+    ]},
+    { dim: "M", text: "计划被临时打乱（比如航班取消、约会放鸽子），你会：", options: [
+      "心情瞬间跌到谷底，很难快速恢复",
+      "抱怨一阵，然后慢慢想办法",
+      "稍微失落一下，很快开始想备选方案",
+      "几乎不受影响，直接切换到下一个计划"
+    ]},
+    { dim: "M", text: "深夜里如果有心事，你更可能：", options: [
+      "翻来覆去睡不着，越想越焦虑",
+      "想一会儿，靠听歌或看剧转移注意力",
+      "简单梳理一下情绪，告诉自己明天再说",
+      "基本能很快让自己放松下来入睡"
+    ]},
+    { dim: "C", text: "朋友向你倾诉烦恼时，你更习惯：", options: [
+      "不太知道该说什么，容易冷场",
+      "认真听，但主要是给建议",
+      "先感受对方的情绪，再回应和陪伴",
+      "很自然地共情，还能问出关键问题帮TA理清思路"
+    ]},
+    { dim: "C", text: "和别人意见不合时，你通常会：", options: [
+      "尽量回避冲突，先顺着对方",
+      "坚持自己的想法，但语气会紧张起来",
+      "说出自己的看法，同时愿意听对方解释",
+      "能心平气和地讨论，甚至找到双方都满意的方案"
+    ]},
+    { dim: "C", text: "如果不小心说话让别人不高兴了，你会：", options: [
+      "很久都不知道该怎么开口，干脆假装没事",
+      "想道歉，但常常憋在心里说不出口",
+      "找个合适的时机主动道歉、解释",
+      "很快察觉对方情绪，第一时间坦诚沟通"
+    ]},
+    { dim: "C", text: "在团队合作中，你更常扮演的角色是：", options: [
+      "埋头做好自己那一块，很少关心别人的进度",
+      "会关注队友，但不太主动协调",
+      "愿意主动了解大家的情况，帮忙对齐节奏",
+      "常常是那个照顾全局、把大家凝聚起来的人"
+    ]},
+    { dim: "A", text: "面对一个完全陌生的新规则或新工具，你的态度是：", options: [
+      "本能地抗拒，希望一切维持原样",
+      "需要花点时间说服自己去尝试",
+      "愿意花时间学习，慢慢就能上手",
+      "很兴奋，喜欢研究新东西带来的可能性"
+    ]},
+    { dim: "A", text: "生活或工作节奏被迫大幅改变（比如搬到新城市、换行业），你会：", options: [
+      "觉得世界都乱了，很久缓不过来",
+      "需要不短的时间去适应新节奏",
+      "有些不适应，但会主动找方法调整",
+      "很快就能摸清新环境的规律，重新安顿下来"
+    ]},
+    { dim: "A", text: "别人给你提出和你原本想法完全不同的建议时，你会：", options: [
+      "下意识觉得被冒犯，很难听进去",
+      "表面接受，但心里还是坚持原来的想法",
+      "认真考虑，会调整自己不合理的部分",
+      "很乐于吸收不同视角，常因此改变主意"
+    ]}
+  ];
+
+  var PORTRAITS = {
+    E: "你身上最鲜明的特质是外向与社交主动——你天生知道怎么打破沉默、带动气氛，人群对你来说更像是舞台而不是压力源。这样的你很容易成为朋友圈里的连接点，把不同的人聚在一起。",
+    M: "你身上最鲜明的特质是情绪的稳定与从容——外界的起伏很难真正撼动你，你总能比别人更快地找回平静。这种“定力”常常在关键时刻成为身边人的依靠。",
+    C: "你身上最鲜明的特质是共情与沟通——你很擅长读懂言语背后的情绪，也愿意花心思去理解别人。这让你在关系里常常扮演“被信任的人”这个角色。",
+    A: "你身上最鲜明的特质是适应力与开放性——面对变化和新鲜事物，你的第一反应是好奇而不是抗拒。这让你在快速变化的环境里，往往比别人更快找到自己的位置。"
+  };
+
+  var ADAPT_BANDS = [
+    { min: 0,  label: "起步阶段", text: "从这次测试来看，你的社会化适应力目前还处于起步阶段——社交对你来说更像是“消耗”而不是“补给”，人际中的变化和摩擦也容易让你更久地耗神。这不是缺点，只是说明你现在更需要用适合自己的节奏，一点一点积累和外界打交道的信心，而不必强迫自己一步到位。" },
+    { min: 45, label: "稳步发展", text: "从这次测试来看，你的社会化适应力正在稳步发展——你已经具备了基本的社交工具箱：能应对常见的场合，也能在情绪波动后恢复过来，只是遇到比较陌生或高压的情境时，还需要多一点练习和准备。" },
+    { min: 65, label: "良好适应", text: "从这次测试来看，你的社会化适应力表现良好——大多数社交场合、情绪波动和环境变化，你都能比较从容地应对，也懂得照顾别人的感受。你已经找到了一套适合自己的相处方式，可以更放心地去拓展新的关系和场景。" },
+    { min: 85, label: "高度适应", text: "从这次测试来看，你的社会化适应力非常出色——你几乎能在任何场合都游刃有余，情绪稳定、善于沟通，也乐于拥抱变化。这样的你很适合承担连接他人、协调团队的角色，也别忘了偶尔停下来，关照一下自己的需要。" }
+  ];
+
+  var SUGGESTIONS = {
+    E: {
+      low: "独处让你感觉很自在，这本身没有问题——但如果你也希望拥有更多支持性的关系，可以从“低成本社交”开始：固定和一位朋友每周聊几句，或在群体场合里先负责一件具体的小事，让自己有一个自然的参与理由，而不必强迫自己变得外向。",
+      mid: "你能在需要的时候参与社交，也懂得给自己留白，这是很健康的节奏。可以再进一步：偶尔主动发起而不是等待被邀请，比如约一次饭局、开一个话题，你会发现自己其实比想象中更受欢迎。",
+      high: "你在人群里如鱼得水，很容易成为聚会中的活跃分子。提醒自己：有些人需要更多时间才能进入状态，适当放慢节奏、多留一点倾听的空间，会让你的社交能量被更多人温柔地接住。"
+    },
+    M: {
+      low: "情绪来得快、去得慢，说明你是一个很认真对待感受的人，只是还没找到让自己“落地”的办法。试试给情绪一个具体的出口：写下来、走一走、和信任的人说说，再给自己设一个“担心时间”，时间到了就先放下。",
+      mid: "遇到波动你会难受一阵，但最终都能调整回来，这是相当稳的底子。可以留意的是，别在情绪还没消化完时就急着做决定；给自己一个固定的缓冲动作，会让恢复得更快更稳。",
+      high: "压力和批评很难打乱你的阵脚，这是难得的心理韧性。唯一要留心的是：不要因为自己扛得住，就忽略了身边人可能没那么快恢复——多给他们一点消化情绪的时间和耐心。"
+    },
+    C: {
+      low: "你可能更习惯用行动而不是言语表达关心，这没什么不好，只是对方未必能接收到。可以练习在别人倾诉时，先说一句“这确实挺难的”，再给建议——光是被认真听见，就已经很有力量了。",
+      mid: "你愿意倾听也愿意表达，只是有时会更倾向给方案而不是先共情。下次朋友找你聊烦恼时，可以先问一句“你是想让我帮你想办法，还是只是想说说”，让沟通更贴近对方真正需要的。",
+      high: "你很擅长读懂别人的情绪，也总能在关系里当那个“粘合剂”。记得照顾别人的同时也别忘了照顾自己——你的感受同样值得被认真对待，找一个可以让你安心倾诉的人。"
+    },
+    A: {
+      low: "面对变化你需要更长的准备时间，这其实是一种谨慎，能帮你避免冲动的决定。给自己一点提前量：知道要发生变化时，先花几分钟想象新场景可能是什么样子，会让真正面对时没那么措手不及。",
+      mid: "你能消化变化，只是过程会有点摩擦，这很正常。可以试着把新规则或新环境拆成小块去适应，而不是要求自己一下子全部搞懂——允许自己有一个笨拙的过渡期。",
+      high: "新事物对你来说是机会而不是威胁，这种开放会让你走得比别人更远。也可以留意：不是所有人都像你一样享受变化，带团队或朋友一起适应新节奏时，多一点耐心会让改变走得更稳。"
+    }
+  };
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var state = { index: 0, answers: new Array(QUESTIONS.length).fill(null) };
+
+  var screenIntro = document.getElementById("screen-intro");
+  var screenQuiz = document.getElementById("screen-quiz");
+  var screenResult = document.getElementById("screen-result");
+
+  document.getElementById("btn-start").addEventListener("click", function () {
+    screenIntro.classList.add("hidden");
+    screenQuiz.classList.remove("hidden");
+    renderQuestion();
+  });
+
+  document.getElementById("btn-back").addEventListener("click", function () {
+    if (state.index > 0) {
+      state.index -= 1;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById("btn-retake").addEventListener("click", function () {
+    state.index = 0;
+    state.answers = new Array(QUESTIONS.length).fill(null);
+    screenResult.classList.add("hidden");
+    screenIntro.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+
+  var qPanel = document.getElementById("q-panel");
+  var qText = document.getElementById("q-text");
+  var qOptions = document.getElementById("q-options");
+  var qIndexEl = document.getElementById("q-index");
+  var qDimLabel = document.getElementById("q-dim-label");
+  var progressFill = document.getElementById("progress-fill");
+  var progressNeedle = document.getElementById("progress-needle");
+  var backBtn = document.getElementById("btn-back");
+
+  function renderQuestion() {
+    var q = QUESTIONS[state.index];
+    var pct = (state.index / QUESTIONS.length) * 100;
+    progressFill.style.width = pct + "%";
+    progressNeedle.style.left = pct + "%";
+    qIndexEl.textContent = state.index + 1;
+    qDimLabel.textContent = DIMENSIONS[q.dim].short;
+    backBtn.classList.toggle("visible", state.index > 0);
+
+    function paint() {
+      qText.textContent = q.text;
+      qOptions.innerHTML = "";
+      var letters = ["A", "B", "C", "D"];
+      q.options.forEach(function (optText, i) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option";
+        if (state.answers[state.index] === i) btn.classList.add("selected");
+        btn.innerHTML = '<span class="badge">' + letters[i] + '</span><span class="opt-text"></span>';
+        btn.querySelector(".opt-text").textContent = optText;
+        btn.addEventListener("click", function () { selectOption(i); });
+        qOptions.appendChild(btn);
+      });
+    }
+
+    if (reduceMotion) {
+      paint();
+    } else {
+      qPanel.classList.add("leaving");
+      setTimeout(function () {
+        paint();
+        qPanel.classList.remove("leaving");
+        qPanel.classList.add("entering");
+        requestAnimationFrame(function () {
+          qPanel.classList.remove("entering");
+        });
+      }, 140);
+    }
+  }
+
+  function selectOption(i) {
+    state.answers[state.index] = i;
+    var opts = qOptions.querySelectorAll(".option");
+    opts.forEach(function (el, idx) { el.classList.toggle("selected", idx === i); });
+    setTimeout(function () {
+      if (state.index < QUESTIONS.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }, reduceMotion ? 0 : 260);
+  }
+
+  function finishQuiz() {
+    var scores = { E: 0, M: 0, C: 0, A: 0 };
+    QUESTIONS.forEach(function (q, i) {
+      var ans = state.answers[i];
+      scores[q.dim] += (ans + 1);
+    });
+
+    var totalScore = scores.E + scores.M + scores.C + scores.A;
+    var totalMax = DIM_ORDER.reduce(function (s, d) { return s + DIMENSIONS[d].max; }, 0);
+    var overallPct = Math.round((totalScore / totalMax) * 100);
+
+    var dimPct = {};
+    DIM_ORDER.forEach(function (d) {
+      dimPct[d] = Math.round((scores[d] / DIMENSIONS[d].max) * 100);
+    });
+
+    var ranked = DIM_ORDER.slice().sort(function (a, b) { return dimPct[b] - dimPct[a]; });
+    var primary = ranked[0];
+    var secondary = ranked[1];
+
+    var band = ADAPT_BANDS[0];
+    ADAPT_BANDS.forEach(function (b) { if (overallPct >= b.min) band = b; });
+
+    screenQuiz.classList.add("hidden");
+    screenResult.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+
+    document.getElementById("result-band").textContent = band.label;
+    document.getElementById("result-headline").textContent = DIMENSIONS[primary].name + "型社交风格";
+    document.getElementById("result-sub").textContent = "综合得分 " + totalScore + " / " + totalMax + " 分";
+
+    var pctEl = document.getElementById("dial-pct");
+    var arc = document.getElementById("dial-arc");
+    var circumference = 2 * Math.PI * 52;
+    arc.style.strokeDasharray = circumference;
+    if (reduceMotion) {
+      arc.style.strokeDashoffset = circumference * (1 - overallPct / 100);
+      pctEl.textContent = overallPct + "%";
+    } else {
+      arc.style.strokeDashoffset = circumference;
+      arc.style.transition = "stroke-dashoffset 1s cubic-bezier(.4,0,.2,1)";
+      requestAnimationFrame(function () {
+        arc.style.strokeDashoffset = circumference * (1 - overallPct / 100);
+      });
+      animateNumber(pctEl, overallPct);
+    }
+
+    var dimsWrap = document.getElementById("result-dims");
+    dimsWrap.innerHTML = "";
+    DIM_ORDER.forEach(function (d) {
+      var row = document.createElement("div");
+      row.className = "dim-row";
+      row.innerHTML =
+        '<div class="dim-top"><span class="dim-name"></span><span class="dim-val"></span></div>' +
+        '<div class="dim-bar-track"><div class="dim-bar-fill"></div></div>';
+      row.querySelector(".dim-name").textContent = DIMENSIONS[d].name;
+      row.querySelector(".dim-val").textContent = scores[d] + " / " + DIMENSIONS[d].max + "（" + dimPct[d] + "%）";
+      var fill = row.querySelector(".dim-bar-fill");
+      fill.style.background = DIMENSIONS[d].color;
+      fill.style.width = reduceMotion ? dimPct[d] + "%" : "0%";
+      dimsWrap.appendChild(row);
+      if (!reduceMotion) {
+        requestAnimationFrame(function () {
+          setTimeout(function () { fill.style.width = dimPct[d] + "%"; }, 60);
+        });
+      }
+    });
+
+    var portraitText = PORTRAITS[primary] +
+      (dimPct[secondary] >= 50
+        ? "同时你在" + DIMENSIONS[secondary].name + "方面也表现不错，这让你的社交风格更加立体和平衡。"
+        : "");
+    document.getElementById("narrative-portrait").textContent = portraitText;
+    document.getElementById("narrative-adapt").textContent = band.text;
+
+    var adviceList = document.getElementById("advice-list");
+    adviceList.innerHTML = "";
+    DIM_ORDER.forEach(function (d) {
+      var bucket = dimPct[d] < 50 ? "low" : (dimPct[d] < 75 ? "mid" : "high");
+      var li = document.createElement("li");
+      li.className = "advice-item";
+      li.innerHTML =
+        '<span class="advice-dot"></span>' +
+        '<div><div class="advice-title"></div><p></p></div>';
+      li.querySelector(".advice-dot").style.background = DIMENSIONS[d].color;
+      li.querySelector(".advice-title").textContent = DIMENSIONS[d].name;
+      li.querySelector("p").textContent = SUGGESTIONS[d][bucket];
+      adviceList.appendChild(li);
+    });
+  }
+
+  function animateNumber(el, target) {
+    var start = 0;
+    var duration = 900;
+    var startTime = null;
+    function step(ts) {
+      if (startTime === null) startTime = ts;
+      var progress = Math.min((ts - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(start + (target - start) * eased) + "%";
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+})();
+</script>
+</body>
+</html>
